@@ -1,3 +1,4 @@
+
 package com.artak.pillarboxd.security;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -33,9 +34,9 @@ import java.util.List;
 @Configuration
 public class SecurityConfig {
 
-    // Retrieve our CORS property
+    // Retrieve our CORS origins
     @Value("${cors.allowed-origins}")
-    private String allowedOrigins;
+    private String corsOrigins;
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -57,8 +58,16 @@ public class SecurityConfig {
                 )
                 .formLogin(form -> form
                         .loginProcessingUrl("/login")
-                        .successHandler((req, res, auth) -> res.setStatus(HttpServletResponse.SC_OK))
-                        .failureHandler((req, res, ex) -> res.setStatus(HttpServletResponse.SC_UNAUTHORIZED))
+                        .successHandler((req, res, auth) -> {
+                            res.setStatus(HttpServletResponse.SC_OK);
+                            res.setContentType("text/plain");
+                            res.getWriter().write("Successfully logged in as " + auth.getName());
+                        })
+                        .failureHandler((req, res, ex) -> {
+                            res.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                            res.setContentType("text/plain");
+                            res.getWriter().write("Invalid username or password");
+                        })
                         .permitAll()
                 )
                 .logout(logout -> logout
@@ -66,11 +75,7 @@ public class SecurityConfig {
                         .logoutSuccessHandler((req, res, auth) -> res.setStatus(HttpServletResponse.SC_OK))
                 )
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(
-                                "/site.webmanifest",
-                                "/fonts/**",
-                                "/ping",
-                                "/reset-password").permitAll()
+                        .requestMatchers("/ping").permitAll()
                         .anyRequest().authenticated()
                 )
                 .build();
@@ -89,10 +94,11 @@ public class SecurityConfig {
         }
     }
 
+    //Register our CORS configuration
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of(allowedOrigins));
+        configuration.setAllowedOrigins(List.of(corsOrigins));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);
@@ -102,11 +108,13 @@ public class SecurityConfig {
         return source;
     }
 
+    //Create a password encoder
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    //Create the guest encoder
     @Bean
     UserDetailsService userDetailsService() {
         String encodedPassword = passwordEncoder().encode("password");
