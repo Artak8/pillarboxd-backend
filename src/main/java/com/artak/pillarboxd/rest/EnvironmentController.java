@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class EnvironmentController {
-    //Retrieve the application name, version, and allowed origins
+    // Retrieve the application name, version, and allowed origins
     @Value("${spring.application.name}")
     private String appName;
 

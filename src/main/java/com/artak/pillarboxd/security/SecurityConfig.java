@@ -94,7 +94,7 @@ public class SecurityConfig {
         }
     }
 
-    //Register our CORS configuration
+    // Register our CORS configuration
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
@@ -108,13 +108,13 @@ public class SecurityConfig {
         return source;
     }
 
-    //Create a password encoder
+    // Create a password encoder
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    //Create the guest encoder
+    // Create the guest encoder
     @Bean
     UserDetailsService userDetailsService() {
         String encodedPassword = passwordEncoder().encode("password");
