@@ -8,11 +8,13 @@
 		<version>4.2.1</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
+
 	<groupId>com.artak</groupId>
 	<artifactId>pillarboxd</artifactId>
+	<name>Pillarboxd</name>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<description>The backend of Pillarboxd</description>
+
 	<url/>
 	<licenses>
 		<license/>
@@ -26,9 +28,11 @@
 		<tag/>
 		<url/>
 	</scm>
+
 	<properties>
 		<java.version>25</java.version>
 	</properties>
+	
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
@@ -58,7 +62,6 @@
 			<groupId>org.thymeleaf.extras</groupId>
 			<artifactId>thymeleaf-extras-springsecurity6</artifactId>
 		</dependency>
-
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
@@ -105,5 +108,4 @@
 			</plugin>
 		</plugins>
 	</build>
-
 </project>

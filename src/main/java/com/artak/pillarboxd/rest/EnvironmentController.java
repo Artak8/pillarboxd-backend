@@ -7,9 +7,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class EnvironmentController {
-    //Retrieve the application name and allowed origins
+    //Retrieve the application name, version, and allowed origins
     @Value("${spring.application.name}")
     private String appName;
+
+    @Value("${spring.application.version}")
+    private String appVersion;
 
     @Value("${cors.allowed-origins}")
     private String corsOrigins;
@@ -20,7 +23,7 @@ public class EnvironmentController {
         2. Get a heartbeat from the backend
     */
     public String checkEnv() {
-        return "App: " + appName + ", CORS: " + corsOrigins;
+        return "App: " + appName + " " + appVersion + ", CORS: " + corsOrigins;
     }
 
     @GetMapping("/env")
