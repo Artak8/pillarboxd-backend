@@ -1,18 +1,17 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<!-- Inherits default configurations and dependency versions from Spring Boot. -->
+	<!-- Inherits default configurations and dependency versions from Spring Boot -->
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
 		<version>4.2.1</version>
-		<relativePath/> <!-- lookup parent from repository -->
+		<relativePath/>
 	</parent>
 
-	<!-- Project identification and metadata. -->
+	<!-- Project identification and metadata -->
 	<groupId>com.artak</groupId>
 	<artifactId>pillarboxd</artifactId>
 	<name>Pillarboxd</name>
@@ -56,7 +55,7 @@
 	</profiles>
 
 	<properties>
-		<!-- Java version used to compile the project. -->
+		<!-- Java version used to compile the project -->
 		<java.version>25</java.version>
 		<jacoco.version>0.8.16</jacoco.version>
 		<mockito.agent>
@@ -64,9 +63,8 @@
     	</mockito.agent>
 	</properties>
 	
-	<!-- Application dependencies. -->
 	<dependencies>
-		<!-- Monitoring and application health information. -->
+		<!-- Application dependencies -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter</artifactId>
@@ -92,14 +90,14 @@
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
 
-		<!-- PostgreSQL database driver, loaded at runtime. -->
+		<!-- PostgreSQL database driver, loaded at runtime -->
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
 
-		<!-- Database migration management using Flyway. -->
+		<!-- Database migration management using Flyway -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-flyway</artifactId>
@@ -109,7 +107,7 @@
 			<artifactId>flyway-database-postgresql</artifactId>
 		</dependency>
 
-		<!-- Testing dependencies. -->
+		<!-- Testing dependencies -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
@@ -146,7 +144,7 @@
 			<scope>test</scope>
 		</dependency>
 
-		<!-- Testcontainers for integration testing with a real PostgreSQL instance. -->
+		<!-- Testcontainers for integration testing with a real PostgreSQL instance -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-testcontainers</artifactId>
@@ -166,15 +164,15 @@
 
 	<build>
 		<plugins>
-			<!-- Configure unit tests and enable Mockito's Java agent. -->
+			<!-- Configure unit tests and enable Mockito's Java agent -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<configuration>
 					<argLine>@{argLine} ${mockito.agent}</argLine>
-					<!-- Excludes integration tests, which are handled by Failsafe. -->
+					<!-- Excludes integration tests, which are handled by Failsafe -->
 					<excludes>
-						<exclude>**/*IT.java</exclude>
+						<exclude>**/*IntegrationTest.java</exclude>
 					</excludes>
 					<systemPropertyVariables>
 						<spring.profiles.active>${spring.profiles.active}</spring.profiles.active>
@@ -182,7 +180,7 @@
 				</configuration>
 			</plugin>
 
-			<!-- Run integration tests separately from unit tests. -->
+			<!-- Run integration tests separately from unit tests -->
 			<plugin>
     			<groupId>org.apache.maven.plugins</groupId>
     			<artifactId>maven-failsafe-plugin</artifactId>
@@ -264,7 +262,7 @@
 				</executions>
 			</plugin>
 
-			<!-- Provide Maven support for building and running the Spring Boot application. -->
+			<!-- Provide Maven support for building and running the Spring Boot application -->
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>

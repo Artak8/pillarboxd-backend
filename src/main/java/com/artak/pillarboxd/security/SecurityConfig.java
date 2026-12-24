@@ -1,4 +1,3 @@
-
 package com.artak.pillarboxd.security;
 
 import org.springframework.beans.factory.annotation.Value;

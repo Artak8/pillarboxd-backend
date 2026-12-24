@@ -1,4 +1,3 @@
-
 package com.artak.pillarboxd.rest;
 
 import com.artak.pillarboxd.security.SecurityConfig;
@@ -19,7 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
     }
 )
 @Import(SecurityConfig.class)
-class TextControllerTest {
+class TextControllerUnitTest {
 
     @Autowired
     private MockMvc mockMvc;
