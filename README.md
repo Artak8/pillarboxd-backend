@@ -2,7 +2,7 @@
   
 Backend source code of Pillarboxd
 
-**PREREQUISITES**
+## Prerequisites
 - **Java Development Kit (JDK) 25**
   
 An `.env.example` file is provided as a template. Copy it and configure your own environment variables for development and/or production.
@@ -26,37 +26,65 @@ or:
 -Pproduction
 ```  
 
-## Running
+> Note: Make sure your environment files are excluded from version control. Only .env.example should be committed.
 
-Open a terminal in the project's root directory and execute the following command.
+## Development
+
+Open a terminal in the project's root directory and run:
 
 #### Unix/Unix-like
 ```bash
-./mvnw clean test spring-boot:run -Pdevelopment
+./mvnw spring-boot:run -Pdevelopment
 ```  
 
 #### Windows
 ```pwsh
-.\mvnw.cmd clean test spring-boot:run -Pdevelopment
+.\mvnw.cmd spring-boot:run -Pdevelopment
+```  
+
+To run tests:
+
+#### Unix/Unix-like
+```bash
+./mvnw test -Pdevelopment
+```  
+
+#### Windows
+```pwsh
+.\mvnw.cmd test -Pdevelopment
 ```  
 
 > Replace `development` with `production` if you wish to run the production profile.
 
-## Compiling
-  
-Open a terminal in the project's root directory and execute the following command.
+## Production Build
+
+To run the test suite with coverage:
 
 #### Unix/Unix-like
 ```bash
-./mvnw clean verify -Pdevelopment
+./mvnw clean verify -Pproduction
 ```  
 
 #### Windows
 ```pwsh
-.\mvnw.cmd clean verify -Pdevelopment
+.\mvnw.cmd clean verify -Pproduction
 ```
 
-> Replace `development` with `production` if you wish to compile using the production profile.
+`verify` already compiles the application! This is the recommended command for a production build.
+
+To compile the application without tests:
+
+#### Unix/Unix-like
+```bash
+./mvnw clean package -Pproduction
+```  
+
+#### Windows
+```pwsh
+.\mvnw.cmd clean package -Pproduction
+```
+
+> Replace `production` with `development` if you wish to compile using the development profile.
 
 ---
 
@@ -66,14 +94,21 @@ You can run the generated JAR directly by exporting the environment variables fr
 
 #### Unix/Unix-like
 ```bash
-(set -a; source .env.development; set +a; java -jar target/pillarboxd-[version].jar)
+(set -a; source .env.production; set +a; java -jar target/pillarboxd-[version].jar)
 ```
 
 #### Windows
 ```pwsh
-Get-Content .env.development | Where-Object { $_ -match '^[^#].*=' } | ForEach-Object { $k, $v = $_ -split '=', 2; [Environment]::SetEnvironmentVariable($k.Trim(), $v.Trim().Trim('\"'''), 'Process') }; java -jar target\pillarboxd-[version].jar
+Get-Content .env.production | Where-Object { $_ -match '^[^#].*=' } | ForEach-Object { $k, $v = $_ -split '=', 2; [Environment]::SetEnvironmentVariable($k.Trim(), $v.Trim().Trim('\"'''), 'Process') }; java -jar target\pillarboxd-[version].jar
 ```
 
-Replace `.env.development` with `.env.production` when running the production configuration.
+Replace `.env.production` with `.env.development` when running the development configuration.
 
-> Note: Make sure your environment files are excluded from version control. Only .env.example should be committed.
+## Tech Stack
+
+- **Language:** Java
+- **Framework:** Spring Boot
+- **Build Tool:** Maven
+- **Testing:** JUnit, Mockito, JaCoCo
+- **Database:** PostgreSQL
+- **Database Migrations:** Flyway
