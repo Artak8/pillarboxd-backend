@@ -27,8 +27,8 @@ class EnvironmentControllerTest {
     private MockMvc mockMvc;
 
     @Test
-    void pingShouldReturnAliveWithoutAuthentication() throws Exception {
-        mockMvc.perform(get("/ping"))
+    void rootShouldReturnAliveWithoutAuthentication() throws Exception {
+        mockMvc.perform(get("/"))
             .andExpect(status().isOk())
             .andExpect(content().string("alive"));
     }
@@ -37,16 +37,6 @@ class EnvironmentControllerTest {
     @WithMockUser
     void envShouldReturnApplicationInformation() throws Exception {
         mockMvc.perform(get("/env"))
-            .andExpect(status().isOk())
-            .andExpect(content().string(
-                "App: Pillarboxd 0.0.3-SNAPSHOT, CORS: http://localhost:5173"
-            ));
-    }
-
-    @Test
-    @WithMockUser
-    void rootShouldReturnApplicationInformation() throws Exception {
-        mockMvc.perform(get("/"))
             .andExpect(status().isOk())
             .andExpect(content().string(
                 "App: Pillarboxd 0.0.3-SNAPSHOT, CORS: http://localhost:5173"

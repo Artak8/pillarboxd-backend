@@ -11,9 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-@SpringBootTest(properties = {
-        "cors.allowed-origins=http://192.168.1.49:5173"
-})
+@SpringBootTest
 @AutoConfigureMockMvc
 class SecurityConfigTest {
 

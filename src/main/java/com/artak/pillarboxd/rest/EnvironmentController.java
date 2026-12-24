@@ -22,22 +22,13 @@ public class EnvironmentController {
         1. For checking the environment the app is running in
         2. Get a heartbeat from the backend
     */
-    public String checkEnv() {
+    @GetMapping("/env")
+    public String env() {
         return "App: " + appName + " " + appVersion + ", CORS: " + corsOrigins;
     }
 
-    @GetMapping("/env")
-    public String env() {
-        return checkEnv();
-    }
-
     @GetMapping("/")
-    public String root() {
-        return checkEnv();
-    }
-
-    @GetMapping("/ping")
-    public ResponseEntity<String> ping() {
+    public ResponseEntity<String> root() {
         return ResponseEntity.ok("alive");
     }
 }
