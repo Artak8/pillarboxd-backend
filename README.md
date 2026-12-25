@@ -5,7 +5,7 @@ Backend source code of Pillarboxd
 ## Prerequisites
 - **Java Development Kit (JDK) 25**
   
-An `.env.example` file is provided as a template. Copy it and configure your own environment variables for development and/or production.
+A `.env.example` file is provided as a template. Copy it and configure your own environment variables for development and/or production.
 
 You can create either or both of the following files:
 
