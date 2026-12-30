@@ -1,4 +1,4 @@
-package com.artak.pillarboxd.rest;
+package com.artak.pillarboxd.controller;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;

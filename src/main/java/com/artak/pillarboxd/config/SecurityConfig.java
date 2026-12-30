@@ -1,4 +1,4 @@
-package com.artak.pillarboxd.security;
+package com.artak.pillarboxd.config;
 
 import org.springframework.beans.factory.annotation.Value;
 import jakarta.servlet.FilterChain;

@@ -1,8 +1,8 @@
-package com.artak.pillarboxd.tmdb.model;
+package com.artak.pillarboxd.model;
 
-import com.artak.pillarboxd.tmdb.TMDBImageService;
-import com.artak.pillarboxd.tmdb.dto.Movie;
-import com.artak.pillarboxd.tmdb.enums.TMDBImageType;
+import com.artak.pillarboxd.client.tmdb.TMDBImageService;
+import com.artak.pillarboxd.dto.Movie;
+import com.artak.pillarboxd.enums.TMDBImageType;
 
 public class TMDBMovie {
 

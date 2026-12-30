@@ -1,8 +1,8 @@
-package com.artak.pillarboxd.tmdb;
+package com.artak.pillarboxd.client.tmdb;
 
 import org.springframework.stereotype.Service;
 
-import com.artak.pillarboxd.tmdb.enums.TMDBImageType;
+import com.artak.pillarboxd.enums.TMDBImageType;
 
 import java.util.List;
 

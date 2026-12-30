@@ -1,11 +1,11 @@
-package com.artak.pillarboxd.tmdb;
+package com.artak.pillarboxd.client.tmdb;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
-import com.artak.pillarboxd.tmdb.dto.Movie;
-import com.artak.pillarboxd.tmdb.dto.MovieSearch;
-import com.artak.pillarboxd.tmdb.model.TMDBMovie;
+import com.artak.pillarboxd.dto.Movie;
+import com.artak.pillarboxd.dto.MovieSearch;
+import com.artak.pillarboxd.model.TMDBMovie;
 
 @Service
 public class TMDBMovieService {

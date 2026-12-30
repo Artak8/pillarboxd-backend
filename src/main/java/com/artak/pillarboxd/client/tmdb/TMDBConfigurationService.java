@@ -1,14 +1,14 @@
-package com.artak.pillarboxd.tmdb;
+package com.artak.pillarboxd.client.tmdb;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+
+import com.artak.pillarboxd.dto.Configuration;
 
 import java.util.List;
 
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
-
-import com.artak.pillarboxd.tmdb.dto.Configuration;
 
 @Service
 public class TMDBConfigurationService {

@@ -1,4 +1,4 @@
-package com.artak.pillarboxd.tmdb;
+package com.artak.pillarboxd.client.tmdb;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

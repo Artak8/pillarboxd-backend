@@ -1,4 +1,4 @@
-package com.artak.pillarboxd.tmdb.enums;
+package com.artak.pillarboxd.enums;
 
 public enum TMDBImageType {
     BACKDROP,

@@ -1,4 +1,4 @@
-package com.artak.pillarboxd.tmdb.dto;
+package com.artak.pillarboxd.dto;
 
 import java.util.List;
 

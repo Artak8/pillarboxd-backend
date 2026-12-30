@@ -1,6 +1,8 @@
 package com.artak.pillarboxd.rest;
 
-import com.artak.pillarboxd.security.SecurityConfig;
+import com.artak.pillarboxd.config.SecurityConfig;
+import com.artak.pillarboxd.controller.TextController;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;

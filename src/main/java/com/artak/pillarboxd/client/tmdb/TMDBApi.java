@@ -1,4 +1,4 @@
-package com.artak.pillarboxd.tmdb;
+package com.artak.pillarboxd.client.tmdb;
 
 import org.springframework.stereotype.Service;
 
@@ -9,5 +9,10 @@ public class TMDBApi {
 
     public TMDBApi(TMDBMovieService movieService) {
         this.movieService = movieService;
+
+        long id = movieService.getPopularMovies().results().getFirst().id();
+        String title = movieService.getMovie(id).getTitle();
+
+        System.out.println(title);
     }
 }
