@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class EnvironmentController {
-    // Retrieve the application name, version, and allowed origins
+    // Retrieves the application name, version, and allowed origins
     @Value("${spring.application.name}")
     private String appName;
 
@@ -18,9 +18,9 @@ public class EnvironmentController {
     private String corsOrigins;
 
     /*
-        Create two test pages
-        1. For checking the environment the app is running in
-        2. Get a heartbeat from the backend
+        Creates two test pages
+        1. Return the environment the app is operating in
+        2. Return an "alive"
     */
     @GetMapping("/env")
     public String env() {

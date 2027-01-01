@@ -39,7 +39,7 @@ public class SecurityConfig {
 
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        // Allows React to read the raw XSRF-TOKEN cookie without Spring's XOR encoding
+        // Allow React to read the raw XSRF-TOKEN cookie without Spring's XOR encoding
         CsrfTokenRequestAttributeHandler requestHandler = new CsrfTokenRequestAttributeHandler();
         requestHandler.setCsrfRequestAttributeName(null);
 
@@ -50,7 +50,7 @@ public class SecurityConfig {
                         .csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse())
                         .csrfTokenRequestHandler(requestHandler)
                 )
-                // Eagerly loads the CsrfToken so Spring always sets the XSRF-TOKEN cookie
+                // Eagerly load the CsrfToken so Spring always sets the XSRF-TOKEN cookie
                 .addFilterAfter(new CsrfCookieFilter(), BasicAuthenticationFilter.class)
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
@@ -80,7 +80,7 @@ public class SecurityConfig {
                 .build();
     }
 
-    // Filter to force the deferred CSRF token cookie to be written
+    // Filters to force the deferred CSRF token cookie to be written
     private static final class CsrfCookieFilter extends OncePerRequestFilter {
         @Override
         protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
@@ -93,7 +93,7 @@ public class SecurityConfig {
         }
     }
 
-    // Register our CORS configuration
+    // Registers our CORS configuration
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
@@ -107,13 +107,13 @@ public class SecurityConfig {
         return source;
     }
 
-    // Create a password encoder
+    // Creates a password encoder
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
-    // Create the guest encoder
+    // Creates the guest encoder
     @Bean
     UserDetailsService userDetailsService() {
         String encodedPassword = passwordEncoder().encode("password");
